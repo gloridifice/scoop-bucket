@@ -1,0 +1,27 @@
+name: Install terminal pair
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Install Scoop in the disposable runner
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://get.scoop.sh -OutFile "$env:RUNNER_TEMP\install.ps1"
+          & "$env:RUNNER_TEMP\install.ps1" -RunAsAdmin
+          "$HOME\scoop\shims" >> $env:GITHUB_PATH
+      - name: Install, exercise and uninstall the public package
+        shell: pwsh
+        run: |
+          scoop bucket add gloridifice https://github.com/gloridifice/scoop-bucket
+          scoop install gloridifice/e-agent-tui
+          e --help
+          e-server --help
+          scoop uninstall e-agent-tui
+          if (Get-Command e-server -ErrorAction SilentlyContinue) { throw 'Server shim remains' }
