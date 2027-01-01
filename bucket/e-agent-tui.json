@@ -1,12 +1,12 @@
 {
-    "version": "0.5.3",
+    "version": "0.5.4",
     "description": "Terminal frontend for coding agents with a local session service",
     "homepage": "https://github.com/gloridifice/e-agent",
     "license": "MIT OR Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/gloridifice/e-agent/releases/download/v0.5.3/TUIONLY_e-tui-0.5.3-windows-x64.zip",
-            "hash": "9cc1f3281a525c3ac49376f4ed58935e0c5fc65833c09cd5cfea89a947906316"
+            "url": "https://github.com/gloridifice/e-agent/releases/download/v0.5.4/TUIONLY_e-tui-0.5.4-windows-x64.zip",
+            "hash": "c2922cc8b2bec4a799a270fe0bbb5d7feb8a356be239ac090380586a9ebb3a89"
         }
     },
     "bin": [
